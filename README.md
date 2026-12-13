@@ -16,6 +16,8 @@ The objective is to simplify the recovery, preservation, modification and reuse 
 
 The project consolidates workflows currently performed with separate utilities. Existing repositories and their established recovery procedures will remain available and unchanged.
 
+The first conversion direction is already available as a separate project: [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) v0.2.0 provides a Python reference decoder and an independently tested JavaScript browser decoder with an interactive visualiser. [Run From Sound to Software online](https://bondandpollard.github.io/acorn-wav-to-basic/web/). The existing MIT-licensed decoder provides a working foundation for this project; integration and acceptance in this repository remain outstanding.
+
 ## 2. Functional requirements
 
 ### 2.1 Conversion operations
@@ -45,7 +47,7 @@ The initial release targets one complete, standard 1200-baud BBC BASIC cassette 
 ### 2.3 Integrity and compatibility
 
 - Validate WAV encoding, supported UEF version/chunk types, cassette framing, block sequence, file identity, metadata, final-block markers and applicable checksums.
-- Support the initial PCM WAV input profile used by the existing Python decoder: mono or stereo (first channel initially), 8-bit or 16-bit PCM, sample rates of at least 22,050 Hz. These are target requirements, not verified browser capabilities.
+- Support the initial PCM WAV input profile used by the existing Python decoder: mono or stereo (first channel initially), 8-bit or 16-bit PCM, sample rates of at least 22,050 Hz. These are target requirements for the consolidated converter, not verified capabilities of this repository. The separate WAV-to-BASIC browser decoder supports 22,050–192,000 Hz PCM within its documented size limits.
 - Implement the appropriate classic BBC BASIC token table, line record format and encoded line references. Preserve program meaning, including quoted strings, comments and line references. Reject unsupported constructs and dialects explicitly.
 - Establish the initial cassette filename, address, block and audio timing conventions against known-good recordings and reference implementations before encoding. Do not assume that all BASIC dialects or machine models share identical conventions.
 - Use a documented supported UEF subset, including required tape data and timing chunks. Handle compression only if explicitly supported and tested; reject unsupported chunks or representations that would affect fidelity.
@@ -100,7 +102,7 @@ Keep personal working recordings and generated conversion outputs out of Git. St
 
 ## 5. Development and acceptance
 
-Follow [ROADMAP.md](ROADMAP.md), using a working, testable implementation at each stage (Gall's Law). The first target is direct WAV-to-BASIC conversion with comparison against the existing independently developed Python decoder. The next target is BASIC-to-WAV, with physical Acorn Electron or BBC Micro acceptance before expanding the remaining routes.
+Follow [ROADMAP.md](ROADMAP.md), using a working, testable implementation at each stage (Gall's Law). The first target is to integrate and adapt the existing JavaScript WAV decoder, cassette validation and BASIC detokeniser from Acorn WAV to BASIC, keeping the engine separate from the user interface. Re-run the applicable regression tests in this repository and compare recovered binary and text against the existing Python reference decoder. The next target is BASIC-to-WAV, with physical Acorn Electron or BBC Micro acceptance before expanding the remaining routes.
 
 Each stage must have documented input/output formats, repeatable regression tests, negative tests and acceptance evidence. Emulator tests and original-hardware tests must be recorded separately. No conversion or compatibility claims are made until supported by results. Release history is recorded in [CHANGELOG.md](CHANGELOG.md).
 
@@ -108,7 +110,7 @@ Each stage must have documented input/output formats, repeatable regression test
 
 - [BBC BASIC archive](https://github.com/bondandpollard/bbc-basic) — original programs and recordings.
 - [Acorn software recovery and preservation](https://github.com/bondandpollard/bbc-basic/blob/main/RECOVERY.md) — established recovery workflow.
-- [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) — existing MIT-licensed Python decoder and numerical/binary reference for direct recovery.
+- [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) — existing MIT-licensed Python reference decoder, JavaScript browser decoder and interactive cassette visualiser. [Run online](https://bondandpollard.github.io/acorn-wav-to-basic/web/) · [Technical documentation](https://github.com/bondandpollard/acorn-wav-to-basic/blob/main/VISUALISER.md).
 - [Acorn WAV to UEF](https://github.com/bondandpollard/acorn-wav-to-uef) — working installation of the GPLv3 Acorn Tape Reader and recovery guide.
 - [Acorn Tape Reader](https://github.com/bondandpollard/acorn-tape-reader) — Dominic Ford's GPLv3 utility.
 - [Acorn UEF to WAV](https://github.com/bondandpollard/acorn-uef-to-wav) — FreeUEF, a third-party utility by Thomas Harte.
