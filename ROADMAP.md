@@ -1,6 +1,8 @@
 # Acorn Converter — Development Roadmap
 
-**Baseline:** 13 December 2026 — project definition only.
+**Baseline:** 13 December 2026 — project definition only in this repository.
+
+[Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) v0.2.0 has already implemented direct WAV-to-BASIC recovery in Python and JavaScript, with a [published browser visualiser](https://bondandpollard.github.io/acorn-wav-to-basic/web/). Its [technical documentation](https://github.com/bondandpollard/acorn-wav-to-basic/blob/main/VISUALISER.md) records the existing regression and acceptance evidence. Reuse the MIT-licensed engine and applicable tests as a foundation, but verify them again after integration into this repository. All implementation and acceptance tasks below refer to the consolidated converter unless explicitly stated otherwise.
 
 The objective is to deliver a standalone client-side utility supporting all six conversion directions defined in [README.md](README.md). Develop from a small, verified implementation towards a complete system. Do not proceed from one conversion stage to the next until its acceptance criteria have been met, or any exceptions have been explicitly documented.
 
@@ -16,14 +18,15 @@ The objective is to deliver a standalone client-side utility supporting all six 
 
 ## Stage 1 — WAV to BASIC
 
-- [ ] Implement the initial WAV reader, cassette decoder, block validation and BASIC detokeniser in JavaScript.
+- [ ] Integrate and adapt the existing MIT-licensed JavaScript WAV reader, cassette decoder, block validation and BASIC detokeniser; separate reusable codec logic from visualisation-specific trace generation as appropriate.
+- [ ] Port the applicable regression fixtures and reference comparison tests into this repository, retaining attribution and documenting any changes.
 - [ ] Recover synthetic single-file recordings and validate the decoded bytes and listing.
 - [ ] Compare the original Asteroid recording against the established Python decoder's binary and text results; verify all nine blocks, applicable CRCs and 2,236 tokenised bytes.
 - [ ] Compare the original Star Wars recording against independently verified reference output.
 - [ ] Reject damaged, incomplete and unsupported input without producing a misleading success result.
 - [ ] Provide a minimal browser interface for local WAV input and BASIC output.
 
-Acceptance: repeatable recovery of the agreed real recordings and synthetic fixtures, matching reference data; documented unsupported cases. The existing Python decoder's results are reference evidence, not test results for the new JavaScript application.
+Acceptance: repeatable recovery of the agreed real recordings and synthetic fixtures, matching reference data; documented unsupported cases. The existing Python and JavaScript decoder results are reference evidence, not test results for the consolidated converter. Asteroid already passed a JavaScript/Python comparison in the separate project; Star Wars has developer-reported Python recovery results, but its independent JavaScript/Python comparison remains outstanding.
 
 ## Stage 2 — BASIC to WAV
 
